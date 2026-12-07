@@ -3,6 +3,7 @@ import Button from './primitives/Button.astro';
 import TronPanel from './primitives/TronPanel.astro';
 import type { LandingCopy } from '../i18n/landing';
 import type { CriptReleaseData } from '../lib/github-release';
+import Logo from '../../public/Logo.astro';
 
 interface Props {
   copy: LandingCopy;
@@ -20,7 +21,7 @@ const { copy, release } = Astro.props;
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-85"
   >
-    <div class="tron-horizon-grid animate-pulse-grid mx-auto h-[420px] w-[140%] ml-[-20%]" />
+    <div class="tron-horizon-grid animate-pulse-grid mx-auto h-105 w-[140%] ml-[-20%]" />
   </div>
 
   <div
@@ -31,7 +32,7 @@ const { copy, release } = Astro.props;
   <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
     <div class="lg:col-span-7">
       <div class="mb-5 inline-flex items-center gap-2.5 border border-neon-purple/45 bg-surface-elevated/85 px-3.5 py-1.5 tron-chamfer-sm">
-        <span class="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#22d3ee]" />
+        <span class="size-2 bg-neon-cyan shadow-[0_0_10px_#22d3ee]" />
         <span class="font-mono text-[11px] tracking-[0.18em] text-neon-lavender uppercase">
           {copy.hero.badge}
         </span>
@@ -73,7 +74,7 @@ const { copy, release } = Astro.props;
         </div>
         <div>
           <dt class="text-text-muted uppercase">{copy.hero.statEngineLabel}</dt>
-          <dd class="mt-1 font-semibold text-neon-cyan">Rust · Criptor</dd>
+          <dd class="mt-1 font-semibold text-neon-cyan">Criptor</dd>
         </div>
         <div>
           <dt class="text-text-muted uppercase">{copy.hero.statReleaseLabel}</dt>
@@ -93,43 +94,10 @@ const { copy, release } = Astro.props;
         </div>
 
         <div class="relative my-6 flex items-center justify-center py-4">
-          <div class="relative flex h-52 w-52 items-center justify-center sm:h-56 sm:w-56">
-            <svg
-              viewBox="0 0 220 220"
-              class="animate-orbit-slow absolute inset-0 h-full w-full"
-              aria-hidden="true"
-            >
-              <circle
-                cx="110"
-                cy="110"
-                r="102"
-                fill="none"
-                stroke="#a855f7"
-                stroke-opacity="0.35"
-                stroke-width="1.5"
-                stroke-dasharray="18 10 6 10"
-              />
-              <circle
-                cx="110"
-                cy="110"
-                r="82"
-                fill="none"
-                stroke="#22d3ee"
-                stroke-opacity="0.55"
-                stroke-width="1.5"
-                stroke-dasharray="42 16"
-              />
-            </svg>
+          
 
-            <img
-              src="/cript-algor.svg"
-              alt="Cript cryptographic emblem"
-              width="136"
-              height="136"
-              class="relative z-10 h-32 w-32 sm:h-36 sm:w-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.85)]"
-            />
+            <Logo class="size-40"/>
           </div>
-        </div>
 
         <div class="space-y-2.5 border-t border-neon-purple/25 pt-4 font-mono text-xs">
           <div class="flex items-center justify-between gap-2">

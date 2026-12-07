@@ -1,0 +1,81 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "size-48" } = Astro.props;
+const filterId = `goo-${crypto.randomUUID().slice(0, 8)}`;
+---
+
+<svg
+  viewBox="0 0 135.47 135.47"
+  class:list={["overflow-visible", className]}
+  aria-label="Logo animado"
+>
+  <defs>
+    <!-- Mayor desenfoque y umbral ajustado para lograr los cuellos cóncavos de la C -->
+    <filter id={filterId} x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+      <feColorMatrix
+        in="blur"
+        mode="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 26 -13"
+        result="goo"
+      />
+      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+    </filter>
+  </defs>
+
+  <g filter={`url(#${filterId})`} fill="#7137c8">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <g class="bead-track" style={{ "--i": i }}>
+        <circle class="bead-node" cx="0" cy="0" r="19" />
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  /* Curva en "C" compacta para que las 5 bolitas mantengan conexión entre sí */
+  .bead-track {
+    offset-path: path("M 106,22 C 82,14 48,17 33,38 C 20,56 20,79 33,97 C 48,118 82,121 106,113");
+    offset-rotate: 0deg;
+    animation: flow-c 6s linear infinite;
+    animation-delay: calc(var(--i) * -1.2s);
+  }
+
+  .bead-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-end 6s linear infinite;
+    animation-delay: calc(var(--i) * -1.2s);
+  }
+
+  @keyframes flow-c {
+    0% {
+      offset-distance: 0%;
+    }
+    100% {
+      offset-distance: 100%;
+    }
+  }
+
+  /* Mantiene el tamaño de la C y solo reduce en los extremos para entrar/salir sin cortes */
+  @keyframes pulse-end {
+    0% {
+      transform: scale(0.55);
+    }
+    10% {
+      transform: scale(1);
+    }
+    90% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.55);
+    }
+  }
+</style>
