@@ -20,12 +20,12 @@ const { copy, release } = Astro.props;
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-85"
   >
-    <div class="tron-horizon-grid animate-pulse-grid mx-auto h-[420px] w-[140%] -ml-[20%]" />
+    <div class="tron-horizon-grid animate-pulse-grid mx-auto h-[420px] w-[140%] ml-[-20%]" />
   </div>
 
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-0 left-1/2 h-px w-[82%] -translate-x-1/2 bg-gradient-to-r from-transparent via-neon-purple to-transparent shadow-[0_0_18px_rgba(168,85,247,0.9)]"
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-[82%] -translate-x-1/2 bg-linear-to-r from-transparent via-neon-purple to-transparent shadow-[0_0_18px_rgba(168,85,247,0.9)]"
   />
 
   <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
@@ -39,7 +39,7 @@ const { copy, release } = Astro.props;
 
       <h1 class="font-display text-4xl font-extrabold tracking-[0.06em] text-white uppercase sm:text-5xl lg:text-6xl leading-[1.08]">
         {copy.hero.headlineLine1}
-        <span class="block bg-gradient-to-r from-neon-lavender via-neon-purple to-neon-magenta bg-clip-text text-transparent tron-text-glow">
+        <span class="block bg-linear-to-r from-neon-lavender via-neon-purple to-neon-magenta bg-clip-text text-transparent tron-text-glow">
           {copy.hero.headlineLine2}
         </span>
       </h1>
