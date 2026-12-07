@@ -1,0 +1,148 @@
+---
+import Button from './primitives/Button.astro';
+import TronPanel from './primitives/TronPanel.astro';
+---
+
+<section
+  id="inicio"
+  class="relative overflow-hidden border-b border-neon-purple/25 pt-14 pb-20 sm:pt-20 sm:pb-28"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-85"
+  >
+    <div class="tron-horizon-grid animate-pulse-grid mx-auto h-[420px] w-[140%] -ml-[20%]" />
+  </div>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-[82%] -translate-x-1/2 bg-gradient-to-r from-transparent via-neon-purple to-transparent shadow-[0_0_18px_rgba(168,85,247,0.9)]"
+  />
+
+  <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="mb-5 inline-flex items-center gap-2.5 border border-neon-purple/45 bg-surface-elevated/85 px-3.5 py-1.5 tron-chamfer-sm">
+        <span class="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#22d3ee]" />
+        <span class="font-mono text-[11px] tracking-[0.18em] text-neon-lavender uppercase">
+          Seguridad mediante aislamiento · GPL-3.0
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl font-extrabold tracking-[0.06em] text-white uppercase sm:text-5xl lg:text-6xl leading-[1.08]">
+        Tus claves en la
+        <span class="block bg-gradient-to-r from-neon-lavender via-neon-purple to-neon-magenta bg-clip-text text-transparent tron-text-glow">
+          bóveda local.
+        </span>
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+        <strong class="font-semibold text-white">Cript</strong> es un gestor de credenciales de escritorio
+        para <strong class="text-neon-lavender">Windows y Linux</strong>. Tus contraseñas, PINs, notas y códigos 2FA
+        permanecen exclusivamente en tu sistema bajo cifrado multicapa, sin nube por defecto.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <Button href="#descargas" variant="primary" size="lg">
+          <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          Descargar Cript
+        </Button>
+
+        <Button href="#info" variant="cyan" size="lg">
+          <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" d="M12 10v6m0-9h.01" />
+          </svg>
+          Info y Arquitectura
+        </Button>
+      </div>
+
+      <dl class="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-neon-purple/25 pt-6 font-mono text-xs">
+        <div>
+          <dt class="text-text-muted uppercase">Plataformas</dt>
+          <dd class="mt-1 font-semibold text-white">Windows · Linux</dd>
+        </div>
+        <div>
+          <dt class="text-text-muted uppercase">Motor</dt>
+          <dd class="mt-1 font-semibold text-neon-cyan">Rust · Criptor</dd>
+        </div>
+        <div>
+          <dt class="text-text-muted uppercase">Interfaz</dt>
+          <dd class="mt-1 font-semibold text-neon-lavender">Tauri 2 + Svelte 5</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-5">
+      <TronPanel accent="purple" class="p-6 sm:p-7">
+        <div class="flex items-center justify-between border-b border-neon-purple/25 pb-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <span class="text-neon-lavender">SYSTEM // IDENTITY DISC</span>
+          <span class="flex items-center gap-1.5 text-neon-cyan">
+            <span class="h-1.5 w-1.5 rounded-full bg-neon-cyan" />
+            OFFLINE-FIRST
+          </span>
+        </div>
+
+        <div class="relative my-6 flex items-center justify-center py-4">
+          <div class="relative flex h-52 w-52 items-center justify-center sm:h-56 sm:w-56">
+            <svg
+              viewBox="0 0 220 220"
+              class="animate-orbit-slow absolute inset-0 h-full w-full"
+              aria-hidden="true"
+            >
+              <circle
+                cx="110"
+                cy="110"
+                r="102"
+                fill="none"
+                stroke="#a855f7"
+                stroke-opacity="0.35"
+                stroke-width="1.5"
+                stroke-dasharray="18 10 6 10"
+              />
+              <circle
+                cx="110"
+                cy="110"
+                r="82"
+                fill="none"
+                stroke="#22d3ee"
+                stroke-opacity="0.55"
+                stroke-width="1.5"
+                stroke-dasharray="42 16"
+              />
+            </svg>
+
+            <img
+              src="/cript-algor.svg"
+              alt="Emblema criptográfico de Cript"
+              width="136"
+              height="136"
+              class="relative z-10 h-32 w-32 sm:h-36 sm:w-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.85)]"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 border-t border-neon-purple/25 pt-4 font-mono text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-text-muted">STORAGE</span>
+            <span class="text-right text-white">SQLCipher AES-256-CBC</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-text-muted">AEAD LAYER</span>
+            <span class="text-right text-neon-lavender">ChaCha20-Poly1305</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-text-muted">KDF</span>
+            <span class="text-right text-neon-cyan">Argon2id · 64 MB RAM</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-text-muted">MEMORY</span>
+            <span class="text-right text-neon-magenta">Zeroize + mlock / VirtualLock</span>
+          </div>
+        </div>
+      </TronPanel>
+    </div>
+  </div>
+</section>
+

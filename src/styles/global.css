@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Tokens de diseño TRON morado oscuro */
+@theme {
+  --color-void: #04020a;
+  --color-surface: #090514;
+  --color-surface-elevated: #110926;
+  --color-panel: #160c30;
+
+  --color-neon-purple: #a855f7;
+  --color-neon-violet: #7e22ce;
+  --color-neon-lavender: #d8b4fe;
+  --color-neon-magenta: #e879f9;
+  --color-neon-cyan: #22d3ee;
+
+  --color-text-primary: #f5f3ff;
+  --color-text-secondary: #c4b5fd;
+  --color-text-muted: #9080b8;
+
+  --color-border-grid: rgba(168, 85, 247, 0.28);
+  --color-border-bright: rgba(216, 180, 254, 0.65);
+
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-pulse-grid: pulse-grid 6s ease-in-out infinite;
+  --animate-scanline: scanline 7s linear infinite;
+  --animate-orbit-slow: orbit-slow 26s linear infinite;
+
+  @keyframes pulse-grid {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.78;
+    }
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  @keyframes orbit-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Estilos base de documento y contraste */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-void);
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(168, 85, 247, 0.22), transparent 55%),
+      radial-gradient(circle at 85% 25%, rgba(232, 121, 249, 0.1), transparent 40%),
+      radial-gradient(circle at 15% 65%, rgba(34, 211, 238, 0.08), transparent 45%);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(168, 85, 247, 0.45);
+    color: #ffffff;
+  }
+}
+
+/* Cuadricula perspectiva estilo TRON */
+.tron-horizon-grid {
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.24) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(640px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 10%, transparent 92%);
+}
+
+/* Cuadricula ortogonal sutil para fondos de seccion */
+.tron-circuit-bg {
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Recorte biselado estilo panel TRON */
+.tron-chamfer {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.tron-chamfer-sm {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+/* Resplandor neon morado para bordes y texto */
+.tron-glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.45),
+    0 0 22px rgba(168, 85, 247, 0.25),
+    inset 0 0 18px rgba(168, 85, 247, 0.08);
+}
+
+.tron-glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.45),
+    0 0 20px rgba(34, 211, 238, 0.2),
+    inset 0 0 16px rgba(34, 211, 238, 0.07);
+}
+
+.tron-text-glow {
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse-grid,
+  .animate-scanline,
+  .animate-orbit-slow {
+    animation: none !important;
+  }
+}
+

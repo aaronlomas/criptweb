@@ -1,0 +1,13 @@
+.agents/
+.codemap/
+AGENTS.md
+node_modules
+dist/
+.astro/
+.env
+.env.*
+dist/
+.astro/
+.env
+.env.*
+skills-lock.json

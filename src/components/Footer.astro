@@ -1,0 +1,47 @@
+---
+import Button from './primitives/Button.astro';
+import { CRIPT_LINKS } from '../data/cript';
+---
+
+<footer class="relative bg-void py-12">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-neon-purple/70 to-transparent"
+  />
+
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <img
+          src="/cript-algor.svg"
+          alt="Cript"
+          width="20"
+          height="20"
+          class="h-5 w-5 drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]"
+        />
+        <span class="font-display text-base font-bold tracking-[0.2em] text-white uppercase">
+          CRIPT
+        </span>
+      </div>
+      <p class="mt-2 font-mono text-xs text-text-muted">
+        Seguridad mediante aislamiento · Licencia GNU GPL-3.0 · Windows y Linux
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <Button href={CRIPT_LINKS.repo} target="_blank" variant="ghost" size="sm">
+        GitHub
+      </Button>
+      <Button href={CRIPT_LINKS.privacyDoc} target="_blank" variant="ghost" size="sm">
+        Privacidad
+      </Button>
+      <Button href={CRIPT_LINKS.termsDoc} target="_blank" variant="ghost" size="sm">
+        Términos
+      </Button>
+      <Button href="#descargas" variant="primary" size="sm">
+        Descargar
+      </Button>
+    </div>
+  </div>
+</footer>
+

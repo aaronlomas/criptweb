@@ -1,0 +1,72 @@
+---
+import { getButtonClasses, type ButtonSize, type ButtonVariant } from '../../lib/button-styles';
+
+interface Props {
+  ariaLabel: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  chamfered?: boolean;
+  href?: string;
+  target?: '_self' | '_blank' | '_parent' | '_top';
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  id?: string;
+  title?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  ariaLabel,
+  variant = 'secondary',
+  size = 'md',
+  chamfered = true,
+  href,
+  target,
+  rel,
+  type = 'button',
+  id,
+  title,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const classes = getButtonClasses({
+  variant,
+  size,
+  chamfered,
+  iconOnly: true,
+  className,
+});
+
+const resolvedRel = target === '_blank' && !rel ? 'noopener noreferrer' : rel;
+---
+
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      target={target}
+      rel={resolvedRel}
+      aria-label={ariaLabel}
+      title={title ?? ariaLabel}
+      class={classes}
+      {...rest}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      id={id}
+      type={type}
+      aria-label={ariaLabel}
+      title={title ?? ariaLabel}
+      class={classes}
+      {...rest}
+    >
+      <slot />
+    </button>
+  )
+}
+

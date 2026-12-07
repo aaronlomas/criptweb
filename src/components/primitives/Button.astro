@@ -1,0 +1,89 @@
+---
+import { getButtonClasses, type ButtonSize, type ButtonVariant } from '../../lib/button-styles';
+
+interface Props {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  chamfered?: boolean;
+  fullWidth?: boolean;
+  href?: string;
+  target?: '_self' | '_blank' | '_parent' | '_top';
+  rel?: string;
+  download?: string | boolean;
+  type?: 'button' | 'submit' | 'reset';
+  id?: string;
+  ariaLabel?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  chamfered = true,
+  fullWidth = false,
+  href,
+  target,
+  rel,
+  download,
+  type = 'button',
+  id,
+  ariaLabel,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const classes = getButtonClasses({
+  variant,
+  size,
+  chamfered,
+  fullWidth,
+  className,
+});
+
+const resolvedRel = target === '_blank' && !rel ? 'noopener noreferrer' : rel;
+---
+
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      target={target}
+      rel={resolvedRel}
+      download={download}
+      aria-label={ariaLabel}
+      class={classes}
+      {...rest}
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-500 group-hover:translate-x-full"
+      />
+      <slot name="icon-left" />
+      <span class="relative z-10 inline-flex items-center gap-2">
+        <slot />
+      </span>
+      <slot name="icon-right" />
+    </a>
+  ) : (
+    <button
+      id={id}
+      type={type}
+      aria-label={ariaLabel}
+      class={classes}
+      {...rest}
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-500 group-hover:translate-x-full"
+      />
+      <slot name="icon-left" />
+      <span class="relative z-10 inline-flex items-center gap-2">
+        <slot />
+      </span>
+      <slot name="icon-right" />
+    </button>
+  )
+}
+
