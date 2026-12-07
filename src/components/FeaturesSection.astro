@@ -1,6 +1,12 @@
 ---
 import TronPanel from './primitives/TronPanel.astro';
-import { CRIPT_FEATURES } from '../data/cript';
+import type { LandingCopy } from '../i18n/landing';
+
+interface Props {
+  copy: LandingCopy;
+}
+
+const { copy } = Astro.props;
 
 const accentLabelColor: Record<'purple' | 'cyan' | 'magenta', string> = {
   purple: 'text-neon-lavender border-neon-purple/40 bg-neon-purple/10',
@@ -13,20 +19,20 @@ const accentLabelColor: Record<'purple' | 'cyan' | 'magenta', string> = {
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="mb-12 max-w-2xl">
       <p class="font-mono text-xs tracking-[0.2em] text-neon-cyan uppercase">
-        Módulos de la Bóveda // Capacidades
+        {copy.features.eyebrow}
       </p>
       <h2 class="mt-2 font-display text-3xl font-bold tracking-[0.06em] text-white uppercase sm:text-4xl">
-        Control total sin salir de tu equipo
+        {copy.features.title}
       </h2>
       <p class="mt-3 text-base text-text-secondary">
-        Cada herramienta dentro de Cript opera sobre tu base de datos local <code class="font-mono text-neon-lavender">.crp</code>,
-        sin telemetría ni servidores intermediarios.
+        {copy.features.subtitleBefore} <code class="font-mono text-neon-lavender">.crp</code>,{' '}
+        {copy.features.subtitleAfter}
       </p>
     </div>
 
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
-        CRIPT_FEATURES.map((feature) => (
+        copy.features.items.map((feature) => (
           <TronPanel accent={feature.accent} class="flex h-full flex-col justify-between p-6">
             <div>
               <div class="mb-4 flex items-center justify-between gap-3">
@@ -38,7 +44,7 @@ const accentLabelColor: Record<'purple' | 'cyan' | 'magenta', string> = {
                 >
                   {feature.code}
                 </span>
-                <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-neon-purple/40 to-transparent" />
+                <span aria-hidden="true" class="h-px flex-1 bg-linear-to-r from-neon-purple/40 to-transparent" />
               </div>
               <h3 class="font-display text-lg font-semibold tracking-[0.04em] text-white">
                 {feature.title}
@@ -53,4 +59,3 @@ const accentLabelColor: Record<'purple' | 'cyan' | 'magenta', string> = {
     </div>
   </div>
 </section>
-

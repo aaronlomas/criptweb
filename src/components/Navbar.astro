@@ -2,12 +2,23 @@
 import Button from './primitives/Button.astro';
 import IconButton from './primitives/IconButton.astro';
 import { CRIPT_LINKS } from '../data/cript';
+import type { LandingCopy } from '../i18n/landing';
+
+interface Props {
+  copy: LandingCopy;
+  version: string;
+  basePath?: string;
+}
+
+const { copy, version, basePath = '' } = Astro.props;
+const homeUrl = copy.locale === 'en' ? '/en/' : '/';
+const sectionHref = (hash: string) => `${basePath}${hash}`;
 ---
 
 <header class="sticky top-0 z-50 border-b border-neon-purple/30 bg-void/80 backdrop-blur-xl">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
     <a
-      href="#inicio"
+      href={basePath ? homeUrl : '#inicio'}
       class="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-cyan"
     >
       <img
@@ -22,39 +33,55 @@ import { CRIPT_LINKS } from '../data/cript';
           CRIPT
         </span>
         <span class="font-mono text-[10px] tracking-[0.18em] text-neon-cyan/90 uppercase">
-          Vault Core v0.1
+          Vault Core v{version}
         </span>
       </div>
     </a>
 
-    <nav aria-label="Navegación principal" class="hidden items-center gap-7 md:flex">
+    <nav aria-label="Primary navigation" class="hidden items-center gap-6 lg:flex">
       <a
-        href="#funciones"
-        class="font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-neon-lavender"
+        href={sectionHref('#funciones')}
+        class="font-mono text-xs uppercase tracking-[0.15em] text-text-secondary transition-colors hover:text-neon-lavender"
       >
-        Funciones
+        {copy.nav.features}
       </a>
       <a
-        href="#descargas"
-        class="font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-neon-lavender"
+        href={sectionHref('#comparativa')}
+        class="font-mono text-xs uppercase tracking-[0.15em] text-text-secondary transition-colors hover:text-neon-lavender"
       >
-        Descargas
+        {copy.nav.comparison}
       </a>
       <a
-        href="#info"
-        class="font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-neon-cyan"
+        href={sectionHref('#descargas')}
+        class="font-mono text-xs uppercase tracking-[0.15em] text-text-secondary transition-colors hover:text-neon-lavender"
       >
-        Info
+        {copy.nav.downloads}
+      </a>
+      <a
+        href={sectionHref('#info')}
+        class="font-mono text-xs uppercase tracking-[0.15em] text-text-secondary transition-colors hover:text-neon-cyan"
+      >
+        {copy.nav.info}
+      </a>
+      <a
+        href={sectionHref('#faq')}
+        class="font-mono text-xs uppercase tracking-[0.15em] text-text-secondary transition-colors hover:text-neon-lavender"
+      >
+        {copy.nav.faq}
       </a>
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2">
+      <Button href={copy.altHref} variant="ghost" size="sm" ariaLabel={`Switch language to ${copy.altLabel}`}>
+        {copy.altLabel}
+      </Button>
+
       <IconButton
         href={CRIPT_LINKS.repo}
         target="_blank"
         variant="ghost"
         size="sm"
-        ariaLabel="Ver código fuente en GitHub"
+        ariaLabel={copy.nav.githubAria}
         class="hidden sm:inline-flex"
       >
         <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true">
@@ -64,14 +91,13 @@ import { CRIPT_LINKS } from '../data/cript';
         </svg>
       </IconButton>
 
-      <Button href="#info" variant="secondary" size="sm">
-        Info
+      <Button href={sectionHref('#info')} variant="secondary" size="sm" class="hidden sm:inline-flex">
+        {copy.nav.infoBtn}
       </Button>
 
-      <Button href="#descargas" variant="primary" size="sm">
-        Descargar
+      <Button href={sectionHref('#descargas')} variant="primary" size="sm">
+        {copy.nav.downloadBtn}
       </Button>
     </div>
   </div>
 </header>
-

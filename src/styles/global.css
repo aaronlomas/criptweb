@@ -143,6 +143,136 @@
   text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
 }
 
+/* Tipografia y bloques para documentos Markdown internos */
+.tron-prose {
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.tron-prose h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.tron-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-neon-lavender);
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.tron-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-neon-cyan);
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.tron-prose p {
+  margin-bottom: 1rem;
+}
+
+.tron-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tron-prose ul,
+.tron-prose ol {
+  margin: 0.75rem 0 1.25rem 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tron-prose ul {
+  list-style-type: square;
+}
+
+.tron-prose ol {
+  list-style-type: decimal;
+}
+
+.tron-prose li::marker {
+  color: var(--color-neon-cyan);
+}
+
+.tron-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-neon-lavender);
+  background: rgba(17, 9, 38, 0.9);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  padding: 0.1rem 0.35rem;
+}
+
+.tron-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-x: auto;
+  background: var(--color-void);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.tron-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+}
+
+.tron-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.tron-prose th,
+.tron-prose td {
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.tron-prose th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-neon-cyan);
+  background: rgba(17, 9, 38, 0.9);
+}
+
+.tron-prose hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, rgba(168, 85, 247, 0.55), transparent);
+  margin: 1.75rem 0;
+}
+
+.tron-prose a {
+  color: var(--color-neon-cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

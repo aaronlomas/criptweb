@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import Button from './primitives/Button.astro';
+import TronPanel from './primitives/TronPanel.astro';
+import { getLandingCopy, type Locale } from '../i18n/landing';
+import { getLatestCriptRelease } from '../lib/github-release';
+
+interface Props {
+  locale: Locale;
+  docTitle: string;
+  sourceFile: string;
+}
+
+const { locale, docTitle, sourceFile } = Astro.props;
+const copy = getLandingCopy(locale);
+const release = await getLatestCriptRelease();
+const basePath = locale === 'en' ? '/en/' : '/';
+const backLabel = locale === 'en' ? 'Back to Cript' : 'Volver a Cript';
+---
+
+<BaseLayout copy={{ ...copy, seo: { ...copy.seo, title: `${docTitle} — Cript` } }} release={release}>
+  <Navbar copy={copy} version={release.version} basePath={basePath} />
+  <main class="tron-circuit-bg min-h-[75vh] py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <Button href={basePath} variant="secondary" size="sm">
+          ← {backLabel}
+        </Button>
+        <span class="border border-neon-purple/40 bg-surface-elevated/80 px-3 py-1 font-mono text-xs text-neon-cyan">
+          {sourceFile}
+        </span>
+      </div>
+
+      <TronPanel accent="purple" class="p-6 sm:p-10">
+        <article class="tron-prose">
+          <slot />
+        </article>
+      </TronPanel>
+    </div>
+  </main>
+  <Footer copy={copy} basePath={basePath} />
+</BaseLayout>
+

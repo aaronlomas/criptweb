@@ -1,5 +1,9 @@
 ---
-import { getButtonClasses, type ButtonSize, type ButtonVariant } from '../../lib/button-styles';
+import {
+  getButtonClasses,
+  type ButtonSize,
+  type ButtonVariant,
+} from "../../lib/button-styles";
 
 interface Props {
   ariaLabel: string;
@@ -7,9 +11,9 @@ interface Props {
   size?: ButtonSize;
   chamfered?: boolean;
   href?: string;
-  target?: '_self' | '_blank' | '_parent' | '_top';
+  target?: "_self" | "_blank" | "_parent" | "_top";
   rel?: string;
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
   id?: string;
   title?: string;
   class?: string;
@@ -18,16 +22,16 @@ interface Props {
 
 const {
   ariaLabel,
-  variant = 'secondary',
-  size = 'md',
+  variant = "secondary",
+  size = "md",
   chamfered = true,
   href,
   target,
   rel,
-  type = 'button',
+  type = "button",
   id,
   title,
-  class: className = '',
+  class: className = "",
   ...rest
 } = Astro.props;
 
@@ -39,34 +43,31 @@ const classes = getButtonClasses({
   className,
 });
 
-const resolvedRel = target === '_blank' && !rel ? 'noopener noreferrer' : rel;
+const resolvedRel = target === "_blank" && !rel ? "noopener noreferrer" : rel;
 ---
 
-{
-  href ? (
-    <a
-      id={id}
-      href={href}
-      target={target}
-      rel={resolvedRel}
-      aria-label={ariaLabel}
-      title={title ?? ariaLabel}
-      class={classes}
-      {...rest}
-    >
-      <slot />
-    </a>
-  ) : (
-    <button
-      id={id}
-      type={type}
-      aria-label={ariaLabel}
-      title={title ?? ariaLabel}
-      class={classes}
-      {...rest}
-    >
-      <slot />
-    </button>
-  )
-}
-
+{href ? (
+  <a
+    id={id}
+    href={href}
+    target={target}
+    rel={resolvedRel}
+    aria-label={ariaLabel}
+    title={title ?? ariaLabel}
+    class={classes}
+    {...rest}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    aria-label={ariaLabel}
+    title={title ?? ariaLabel}
+    class={classes}
+    {...rest}
+  >
+    <slot />
+  </button>
+)}

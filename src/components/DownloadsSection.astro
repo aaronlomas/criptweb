@@ -3,7 +3,15 @@ import Button from './primitives/Button.astro';
 import IconButton from './primitives/IconButton.astro';
 import TronPanel from './primitives/TronPanel.astro';
 import { CRIPT_LINKS, LINUX_APT_COMMANDS } from '../data/cript';
+import type { LandingCopy } from '../i18n/landing';
+import type { CriptReleaseData } from '../lib/github-release';
 
+interface Props {
+  copy: LandingCopy;
+  release: CriptReleaseData;
+}
+
+const { copy, release } = Astro.props;
 const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
 ---
 
@@ -12,18 +20,18 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
     <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div class="max-w-2xl">
         <p class="font-mono text-xs tracking-[0.2em] text-neon-magenta uppercase">
-          Despliegue Binario // Multiplataforma
+          {copy.downloads.eyebrow}
         </p>
         <h2 class="mt-2 font-display text-3xl font-bold tracking-[0.06em] text-white uppercase sm:text-4xl">
-          Descarga Cript para tu sistema
+          {copy.downloads.title}
         </h2>
         <p class="mt-3 text-base text-text-secondary">
-          Compilado para escritorio en Windows y Linux mediante Tauri 2, con soporte integrado de auto-actualización y firmas verificables.
+          {copy.downloads.subtitle}
         </p>
       </div>
 
       <Button href={CRIPT_LINKS.releasesAll} target="_blank" variant="ghost" size="sm">
-        Historial de Releases en GitHub
+        {copy.downloads.historyBtn}
         <svg slot="icon-right" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
         </svg>
@@ -31,7 +39,7 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">
-      <!-- Tarjeta de descarga para Windows -->
+      <!-- Tarjeta de descarga directa para Windows -->
       <TronPanel id="os-card-windows" accent="purple" class="flex flex-col justify-between p-6 sm:p-8">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neon-purple/25 pb-4">
@@ -45,7 +53,7 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
                 <h3 class="font-display text-xl font-bold tracking-[0.06em] text-white uppercase">
                   Windows
                 </h3>
-                <p class="font-mono text-xs text-text-muted">x86_64 · Instalador .exe / .msi</p>
+                <p class="font-mono text-xs text-text-muted">{copy.downloads.windowsSub}</p>
               </div>
             </div>
 
@@ -53,48 +61,60 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
               data-os-badge="windows"
               class="hidden border border-neon-lavender/60 bg-neon-purple/20 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-neon-lavender uppercase"
             >
-              Sistema detectado
+              {copy.downloads.detectedBadge}
             </span>
           </div>
 
           <ul class="mt-5 space-y-3 text-sm text-text-secondary">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
-              <span>Instaladores nativos <code class="font-mono text-white">.exe</code> (NSIS) y <code class="font-mono text-white">.msi</code> generados en GitHub Actions.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
-              <span>Asociación directa de bóvedas cifradas <code class="font-mono text-neon-lavender">.crp</code> y protección en memoria con <code class="font-mono text-white">VirtualLock</code>.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
-              <span>Actualizaciones firmadas desde <code class="font-mono text-text-muted">latest.json</code> (Tauri Updater).</span>
-            </li>
+            {
+              copy.downloads.windowsPoints.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
+                  <span>{point}</span>
+                </li>
+              ))
+            }
           </ul>
+
+          <div class="mt-5 border border-neon-purple/25 bg-void/70 p-3.5 font-mono text-[11px] text-text-muted">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-white">{release.windowsExe.name}</span>
+              {
+                release.windowsExe.sigUrl && (
+                  <a href={release.windowsExe.sigUrl} class="text-neon-lavender underline-offset-4 hover:underline">
+                    {copy.downloads.sigLabel}
+                  </a>
+                )
+              }
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-text-secondary">{release.windowsMsi.name}</span>
+              {
+                release.windowsMsi.sigUrl && (
+                  <a href={release.windowsMsi.sigUrl} class="text-neon-lavender underline-offset-4 hover:underline">
+                    {copy.downloads.sigLabel}
+                  </a>
+                )
+              }
+            </div>
+          </div>
         </div>
 
         <div class="mt-8 space-y-3">
-          <Button
-            href={CRIPT_LINKS.releasesLatest}
-            target="_blank"
-            variant="primary"
-            size="lg"
-            fullWidth
-          >
+          <Button href={release.windowsExe.url} download variant="primary" size="lg" fullWidth>
             <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
             </svg>
-            Descargar para Windows
+            {copy.downloads.windowsPrimaryCta} ({release.windowsExe.sizeLabel})
           </Button>
-          <Button
-            href={CRIPT_LINKS.repo}
-            target="_blank"
-            variant="secondary"
-            size="sm"
-            fullWidth
-          >
-            Compilar desde código fuente
-          </Button>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <Button href={release.windowsMsi.url} download variant="secondary" size="sm" fullWidth>
+              {copy.downloads.windowsSecondaryCta} ({release.windowsMsi.sizeLabel})
+            </Button>
+            <Button href={CRIPT_LINKS.repo} target="_blank" variant="ghost" size="sm" fullWidth>
+              {copy.downloads.windowsSourceCta}
+            </Button>
+          </div>
         </div>
       </TronPanel>
 
@@ -113,7 +133,7 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
                 <h3 class="font-display text-xl font-bold tracking-[0.06em] text-white uppercase">
                   Linux
                 </h3>
-                <p class="font-mono text-xs text-text-muted">APT (Debian/Ubuntu) · .deb · .AppImage</p>
+                <p class="font-mono text-xs text-text-muted">{copy.downloads.linuxSub}</p>
               </div>
             </div>
 
@@ -121,21 +141,23 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
               data-os-badge="linux"
               class="hidden border border-neon-cyan/60 bg-neon-cyan/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-neon-cyan uppercase"
             >
-              Sistema detectado
+              {copy.downloads.detectedBadge}
             </span>
           </div>
 
           <div class="mt-5">
             <div class="mb-2 flex items-center justify-between gap-2">
               <span class="font-mono text-xs tracking-[0.12em] text-neon-cyan uppercase">
-                Instalación vía APT (Debian / Ubuntu)
+                {copy.downloads.aptHeading}
               </span>
               <IconButton
                 id="copy-apt-btn"
                 variant="cyan"
                 size="sm"
-                ariaLabel="Copiar comandos APT al portapapeles"
+                ariaLabel={copy.downloads.copyAria}
                 data-copy-text={aptFullCommand}
+                data-copy-success={copy.downloads.copySuccess}
+                data-copy-fallback={copy.downloads.copyFallback}
               >
                 <svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
                   <rect x="9" y="9" width="11" height="11" rx="1.5" />
@@ -153,48 +175,45 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
             <p id="copy-apt-status" role="status" aria-live="polite" class="mt-1.5 min-h-4 font-mono text-[11px] text-neon-cyan" />
           </div>
 
-          <p class="mt-2 text-xs leading-relaxed text-text-muted">
-            También disponible en paquetes <code class="font-mono text-white">.deb</code> y <code class="font-mono text-white">.AppImage</code> firmados sin llave con <strong class="text-neon-lavender">Sigstore Cosign</strong> (<code class="font-mono text-neon-cyan">.sigstore</code>).
+          <p class="mt-1 font-mono text-xs tracking-[0.12em] text-text-muted uppercase">
+            {copy.downloads.linuxDirectTitle}
           </p>
         </div>
 
-        <div class="mt-6 space-y-3">
-          <Button
-            href={CRIPT_LINKS.releasesLatest}
-            target="_blank"
-            variant="cyan"
-            size="lg"
-            fullWidth
-          >
-            <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-            </svg>
-            Descargar .deb / .AppImage
+        <div class="mt-4 space-y-2.5">
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            <Button href={release.linuxDeb.url} download variant="cyan" size="md" fullWidth>
+              {copy.downloads.linuxDebLabel} · {release.linuxDeb.sizeLabel}
+            </Button>
+            <Button href={release.linuxRpm.url} download variant="secondary" size="md" fullWidth>
+              {copy.downloads.linuxRpmLabel} · {release.linuxRpm.sizeLabel}
+            </Button>
+          </div>
+          <Button href={release.linuxAppImage.url} download variant="secondary" size="md" fullWidth>
+            {copy.downloads.linuxAppImageLabel} · {release.linuxAppImage.sizeLabel}
           </Button>
-          <Button
-            href={CRIPT_LINKS.gpgKeyUrl}
-            target="_blank"
-            variant="secondary"
-            size="sm"
-            fullWidth
-          >
-            Descargar clave pública GPG (.gpg)
+          <Button href={CRIPT_LINKS.gpgKeyUrl} target="_blank" variant="ghost" size="sm" fullWidth>
+            {copy.downloads.gpgBtn}
           </Button>
         </div>
       </TronPanel>
     </div>
 
-    <!-- Aviso de estado del canal de publicaciones -->
-    <div class="mt-8 border border-neon-purple/35 bg-surface-elevated/70 p-4 sm:px-6 tron-chamfer-sm">
+    <!-- Banner de version publicada y canal de actualizaciones -->
+    <div class="mt-8 border border-neon-cyan/35 bg-surface-elevated/75 p-4 sm:px-6 tron-chamfer-sm">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <p class="font-mono text-xs leading-relaxed text-text-secondary">
-          <span class="text-neon-magenta uppercase font-semibold">[Canal de distribución]</span>{' '}
-          Los binarios oficiales se publican en GitHub Releases (<code class="text-white">v*</code>) y sincronizan automáticamente el repositorio APT en{' '}
-          <code class="text-neon-cyan">aaronlomas.github.io/cript</code>.
+          <span class="font-semibold text-neon-cyan uppercase">[{copy.downloads.releaseBannerTag} {release.tag}]</span>{' '}
+          {copy.downloads.releaseBannerBody}
         </p>
-        <Button href={CRIPT_LINKS.releasesAll} target="_blank" variant="ghost" size="sm" class="shrink-0">
-          Ver estado en Releases
-        </Button>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <Button href={release.releaseUrl} target="_blank" variant="cyan" size="sm">
+            {copy.downloads.releaseNotesBtn}
+          </Button>
+          <Button href={release.updaterJsonUrl} target="_blank" variant="ghost" size="sm">
+            latest.json
+          </Button>
+        </div>
       </div>
     </div>
   </div>
@@ -221,16 +240,18 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
 
     copyBtn.addEventListener('click', async () => {
       const text = copyBtn.getAttribute('data-copy-text');
+      const successMsg = copyBtn.getAttribute('data-copy-success') ?? 'Copied.';
+      const fallbackMsg = copyBtn.getAttribute('data-copy-fallback') ?? 'Copy manually.';
       if (!text) return;
 
       try {
         await navigator.clipboard.writeText(text);
-        statusEl.textContent = 'Comandos APT copiados al portapapeles.';
+        statusEl.textContent = successMsg;
         window.setTimeout(() => {
           statusEl.textContent = '';
         }, 3000);
       } catch {
-        statusEl.textContent = 'No se pudo copiar automáticamente; selecciona los comandos manualmente.';
+        statusEl.textContent = fallbackMsg;
       }
     });
   }
@@ -238,4 +259,3 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
   highlightCurrentPlatform();
   setupCopyButton();
 </script>
-

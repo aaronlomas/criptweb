@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import Hero from './Hero.astro';
+import FeaturesSection from './FeaturesSection.astro';
+import ComparisonSection from './ComparisonSection.astro';
+import DownloadsSection from './DownloadsSection.astro';
+import InfoSection from './InfoSection.astro';
+import FaqSection from './FaqSection.astro';
+import Footer from './Footer.astro';
+import { getLandingCopy, type Locale } from '../i18n/landing';
+import { getLatestCriptRelease } from '../lib/github-release';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getLandingCopy(locale);
+const release = await getLatestCriptRelease();
+---
+
+<BaseLayout copy={copy} release={release}>
+  <Navbar copy={copy} version={release.version} />
+  <main>
+    <Hero copy={copy} release={release} />
+    <FeaturesSection copy={copy} />
+    <ComparisonSection copy={copy} />
+    <DownloadsSection copy={copy} release={release} />
+    <InfoSection copy={copy} />
+    <FaqSection copy={copy} />
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>
+

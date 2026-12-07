@@ -1,42 +1,55 @@
 ---
 interface Props {
-  accent?: 'purple' | 'cyan' | 'magenta';
+  accent?: "purple" | "cyan" | "magenta";
   chamfered?: boolean;
   class?: string;
   id?: string;
 }
 
 const {
-  accent = 'purple',
+  accent = "purple",
   chamfered = true,
-  class: className = '',
+  class: className = "",
   id,
 } = Astro.props;
 
-const accentBorder: Record<NonNullable<Props['accent']>, string> = {
-  purple: 'border-neon-purple/40 hover:border-neon-lavender/75 shadow-[0_0_30px_rgba(168,85,247,0.12)]',
-  cyan: 'border-neon-cyan/40 hover:border-neon-cyan/80 shadow-[0_0_30px_rgba(34,211,238,0.1)]',
-  magenta: 'border-neon-magenta/40 hover:border-neon-magenta/80 shadow-[0_0_30px_rgba(232,121,249,0.12)]',
+const accentBorder: Record<NonNullable<Props["accent"]>, string> = {
+  purple:
+    "border-neon-purple/40 hover:border-neon-lavender/75 shadow-[0_0_30px_rgba(168,85,247,0.12)]",
+  cyan: "border-neon-cyan/40 hover:border-neon-cyan/80 shadow-[0_0_30px_rgba(34,211,238,0.1)]",
+  magenta:
+    "border-neon-magenta/40 hover:border-neon-magenta/80 shadow-[0_0_30px_rgba(232,121,249,0.12)]",
 };
 
-const cornerColor: Record<NonNullable<Props['accent']>, string> = {
-  purple: 'bg-neon-purple',
-  cyan: 'bg-neon-cyan',
-  magenta: 'bg-neon-magenta',
+const cornerColor: Record<NonNullable<Props["accent"]>, string> = {
+  purple: "bg-neon-purple",
+  cyan: "bg-neon-cyan",
+  magenta: "bg-neon-magenta",
 };
 ---
 
 <div
   id={id}
   class:list={[
-    'relative border bg-surface/85 backdrop-blur-md transition-colors duration-300',
+    "relative border bg-surface/85 backdrop-blur-md transition-colors duration-300",
     accentBorder[accent],
-    chamfered ? 'tron-chamfer' : 'rounded-sm',
+    chamfered ? "tron-chamfer" : "rounded-sm",
     className,
   ]}
 >
-  <span aria-hidden="true" class:list={['pointer-events-none absolute top-0 right-4 h-[2px] w-10 opacity-80', cornerColor[accent]]} />
-  <span aria-hidden="true" class:list={['pointer-events-none absolute bottom-0 left-4 h-[2px] w-10 opacity-80', cornerColor[accent]]} />
+  <span
+    aria-hidden="true"
+    class:list={[
+      "pointer-events-none absolute top-0 right-4 h-0.5 w-10 opacity-80",
+      cornerColor[accent],
+    ]}
+  />
+  <span
+    aria-hidden="true"
+    class:list={[
+      "pointer-events-none absolute bottom-0 left-4 h-0.5 w-10 opacity-80",
+      cornerColor[accent],
+    ]}
+  />
   <slot />
 </div>
-

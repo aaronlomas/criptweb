@@ -1,12 +1,21 @@
 ---
 import Button from './primitives/Button.astro';
-import { CRIPT_LINKS } from '../data/cript';
+import { CRIPT_LINKS, getLocalDocRoutes } from '../data/cript';
+import type { LandingCopy } from '../i18n/landing';
+
+interface Props {
+  copy: LandingCopy;
+  basePath?: string;
+}
+
+const { copy, basePath = '' } = Astro.props;
+const docs = getLocalDocRoutes(copy.locale);
 ---
 
 <footer class="relative bg-void py-12">
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-neon-purple/70 to-transparent"
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-linear-to-r from-transparent via-neon-purple/70 to-transparent"
   />
 
   <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center">
@@ -24,7 +33,7 @@ import { CRIPT_LINKS } from '../data/cript';
         </span>
       </div>
       <p class="mt-2 font-mono text-xs text-text-muted">
-        Seguridad mediante aislamiento · Licencia GNU GPL-3.0 · Windows y Linux
+        {copy.footer.tagline}
       </p>
     </div>
 
@@ -32,16 +41,18 @@ import { CRIPT_LINKS } from '../data/cript';
       <Button href={CRIPT_LINKS.repo} target="_blank" variant="ghost" size="sm">
         GitHub
       </Button>
-      <Button href={CRIPT_LINKS.privacyDoc} target="_blank" variant="ghost" size="sm">
-        Privacidad
+      <Button href={docs.privacy} variant="ghost" size="sm">
+        {copy.footer.privacy}
       </Button>
-      <Button href={CRIPT_LINKS.termsDoc} target="_blank" variant="ghost" size="sm">
-        Términos
+      <Button href={docs.terms} variant="ghost" size="sm">
+        {copy.footer.terms}
       </Button>
-      <Button href="#descargas" variant="primary" size="sm">
-        Descargar
+      <Button href={copy.altHref} variant="secondary" size="sm">
+        {copy.altLabel}
+      </Button>
+      <Button href={`${basePath}#descargas`} variant="primary" size="sm">
+        {copy.footer.download}
       </Button>
     </div>
   </div>
 </footer>
-

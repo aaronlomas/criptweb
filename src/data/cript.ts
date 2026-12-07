@@ -26,13 +26,26 @@ export const CRIPT_LINKS = {
   releasesLatest: 'https://github.com/aaronlomas/cript/releases/latest',
   releasesAll: 'https://github.com/aaronlomas/cript/releases',
   securityAdvisory: 'https://github.com/aaronlomas/cript/security/advisories/new',
-  securityDoc: 'https://github.com/aaronlomas/cript/blob/main/SECURITY.md',
-  privacyDoc: 'https://github.com/aaronlomas/cript/blob/main/PRIVACY.md',
-  termsDoc: 'https://github.com/aaronlomas/cript/blob/main/TERMS.md',
-  whitepaper: 'https://github.com/aaronlomas/criptor/blob/main/docs/SECURITY_WHITE_PAPER.md',
   gpgKeyUrl: 'https://aaronlomas.github.io/cript/cript-archive-keyring.gpg',
   aptRepoUrl: 'https://aaronlomas.github.io/cript',
 } as const;
+
+/* Rutas internas para los documentos Markdown del proyecto */
+export function getLocalDocRoutes(locale: 'es' | 'en') {
+  return locale === 'en'
+    ? {
+        privacy: '/en/privacy/',
+        terms: '/en/terms/',
+        security: '/en/security/',
+        whitepaper: '/en/whitepaper/',
+      }
+    : {
+        privacy: '/privacidad/',
+        terms: '/terminos/',
+        security: '/seguridad/',
+        whitepaper: '/whitepaper/',
+      };
+}
 
 /* Comandos APT oficiales documentados en el repositorio */
 export const LINUX_APT_COMMANDS = [

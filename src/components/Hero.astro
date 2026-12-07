@@ -1,6 +1,15 @@
 ---
 import Button from './primitives/Button.astro';
 import TronPanel from './primitives/TronPanel.astro';
+import type { LandingCopy } from '../i18n/landing';
+import type { CriptReleaseData } from '../lib/github-release';
+
+interface Props {
+  copy: LandingCopy;
+  release: CriptReleaseData;
+}
+
+const { copy, release } = Astro.props;
 ---
 
 <section
@@ -24,21 +33,20 @@ import TronPanel from './primitives/TronPanel.astro';
       <div class="mb-5 inline-flex items-center gap-2.5 border border-neon-purple/45 bg-surface-elevated/85 px-3.5 py-1.5 tron-chamfer-sm">
         <span class="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#22d3ee]" />
         <span class="font-mono text-[11px] tracking-[0.18em] text-neon-lavender uppercase">
-          Seguridad mediante aislamiento · GPL-3.0
+          {copy.hero.badge}
         </span>
       </div>
 
       <h1 class="font-display text-4xl font-extrabold tracking-[0.06em] text-white uppercase sm:text-5xl lg:text-6xl leading-[1.08]">
-        Tus claves en la
+        {copy.hero.headlineLine1}
         <span class="block bg-gradient-to-r from-neon-lavender via-neon-purple to-neon-magenta bg-clip-text text-transparent tron-text-glow">
-          bóveda local.
+          {copy.hero.headlineLine2}
         </span>
       </h1>
 
       <p class="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-        <strong class="font-semibold text-white">Cript</strong> es un gestor de credenciales de escritorio
-        para <strong class="text-neon-lavender">Windows y Linux</strong>. Tus contraseñas, PINs, notas y códigos 2FA
-        permanecen exclusivamente en tu sistema bajo cifrado multicapa, sin nube por defecto.
+        <strong class="font-semibold text-white">Cript</strong> {copy.hero.subheadPrefix}{' '}
+        <strong class="text-neon-lavender">{copy.hero.subheadStrong}</strong>. {copy.hero.subheadSuffix}
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -46,7 +54,7 @@ import TronPanel from './primitives/TronPanel.astro';
           <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
           </svg>
-          Descargar Cript
+          {copy.hero.downloadCta}
         </Button>
 
         <Button href="#info" variant="cyan" size="lg">
@@ -54,22 +62,22 @@ import TronPanel from './primitives/TronPanel.astro';
             <circle cx="12" cy="12" r="9" />
             <path stroke-linecap="round" d="M12 10v6m0-9h.01" />
           </svg>
-          Info y Arquitectura
+          {copy.hero.infoCta}
         </Button>
       </div>
 
       <dl class="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-neon-purple/25 pt-6 font-mono text-xs">
         <div>
-          <dt class="text-text-muted uppercase">Plataformas</dt>
-          <dd class="mt-1 font-semibold text-white">Windows · Linux</dd>
+          <dt class="text-text-muted uppercase">{copy.hero.statPlatformsLabel}</dt>
+          <dd class="mt-1 font-semibold text-white">{copy.hero.statPlatformsValue}</dd>
         </div>
         <div>
-          <dt class="text-text-muted uppercase">Motor</dt>
+          <dt class="text-text-muted uppercase">{copy.hero.statEngineLabel}</dt>
           <dd class="mt-1 font-semibold text-neon-cyan">Rust · Criptor</dd>
         </div>
         <div>
-          <dt class="text-text-muted uppercase">Interfaz</dt>
-          <dd class="mt-1 font-semibold text-neon-lavender">Tauri 2 + Svelte 5</dd>
+          <dt class="text-text-muted uppercase">{copy.hero.statReleaseLabel}</dt>
+          <dd class="mt-1 font-semibold text-neon-lavender">{release.tag}</dd>
         </div>
       </dl>
     </div>
@@ -80,7 +88,7 @@ import TronPanel from './primitives/TronPanel.astro';
           <span class="text-neon-lavender">SYSTEM // IDENTITY DISC</span>
           <span class="flex items-center gap-1.5 text-neon-cyan">
             <span class="h-1.5 w-1.5 rounded-full bg-neon-cyan" />
-            OFFLINE-FIRST
+            {copy.hero.discStatus}
           </span>
         </div>
 
@@ -115,7 +123,7 @@ import TronPanel from './primitives/TronPanel.astro';
 
             <img
               src="/cript-algor.svg"
-              alt="Emblema criptográfico de Cript"
+              alt="Cript cryptographic emblem"
               width="136"
               height="136"
               class="relative z-10 h-32 w-32 sm:h-36 sm:w-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.85)]"
@@ -145,4 +153,3 @@ import TronPanel from './primitives/TronPanel.astro';
     </div>
   </div>
 </section>
-
