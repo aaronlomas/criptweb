@@ -15,25 +15,25 @@ const accentLabelColor: Record<'purple' | 'cyan' | 'magenta', string> = {
 };
 ---
 
-<section id="funciones" class="tron-circuit-bg relative border-b border-neon-purple/20 py-20 sm:py-24">
+<section id="funciones" class="tron-circuit-bg relative border-b border-neon-purple/20 py-14 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="mb-12 max-w-2xl">
+    <div class="mb-8 max-w-2xl sm:mb-12">
       <p class="font-mono text-xs tracking-[0.2em] text-neon-cyan uppercase">
         {copy.features.eyebrow}
       </p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-[0.06em] text-white uppercase sm:text-4xl">
+      <h2 class="mt-2 font-display text-2xl font-bold tracking-[0.06em] text-white uppercase sm:text-4xl">
         {copy.features.title}
       </h2>
-      <p class="mt-3 text-base text-text-secondary">
+      <p class="mt-3 text-sm text-text-secondary sm:text-base">
         {copy.features.subtitleBefore} <code class="font-mono text-neon-lavender">.crp</code>,{' '}
         {copy.features.subtitleAfter}
       </p>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
         copy.features.items.map((feature) => (
-          <TronPanel accent={feature.accent} class="flex h-full flex-col justify-between p-6">
+          <TronPanel accent={feature.accent} class="flex h-full min-w-0 flex-col justify-between p-5 sm:p-6">
             <div>
               <div class="mb-4 flex items-center justify-between gap-3">
                 <span

@@ -64,6 +64,7 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
@@ -73,7 +74,7 @@
       radial-gradient(circle at 50% -10%, rgba(168, 85, 247, 0.22), transparent 55%),
       radial-gradient(circle at 85% 25%, rgba(232, 121, 249, 0.1), transparent 40%),
       radial-gradient(circle at 15% 65%, rgba(34, 211, 238, 0.08), transparent 45%);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

@@ -22,9 +22,9 @@ const backLabel = locale === 'en' ? 'Back to Cript' : 'Volver a Cript';
 
 <BaseLayout copy={{ ...copy, seo: { ...copy.seo, title: `${docTitle} — Cript` } }} release={release}>
   <Navbar copy={copy} version={release.version} basePath={basePath} />
-  <main class="tron-circuit-bg min-h-[75vh] py-14 sm:py-20">
+  <main class="tron-circuit-bg min-h-[75vh] py-10 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8 sm:gap-4">
         <Button href={basePath} variant="secondary" size="sm">
           ← {backLabel}
         </Button>
@@ -33,7 +33,7 @@ const backLabel = locale === 'en' ? 'Back to Cript' : 'Volver a Cript';
         </span>
       </div>
 
-      <TronPanel accent="purple" class="p-6 sm:p-10">
+      <TronPanel accent="purple" class="min-w-0 p-5 sm:p-10">
         <article class="tron-prose">
           <slot />
         </article>
