@@ -130,9 +130,9 @@ const COPY_ES: LandingCopy = {
   altHref: '/en/',
   altLabel: 'EN',
   seo: {
-    title: 'Cript — Gestor Local de Contraseñas | Windows y Linux',
+    title: 'Cript',
     description:
-      'Gestor local de contraseñas, PINs, notas cifradas y 2FA TOTP para Windows y Linux. Cifrado SQLCipher, ChaCha20-Poly1305 y Argon2id en Rust sin nube por defecto.',
+      'Gestor local de contraseñas, PINs, notas cifradas y 2FA TOTP. Cifrado SQLCipher, ChaCha20-Poly1305 y Argon2id en Rust sin nube por defecto.',
     ogLocale: 'es_ES',
   },
   nav: {
