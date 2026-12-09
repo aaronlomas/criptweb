@@ -1,10 +1,10 @@
 ---
-import Button from './primitives/Button.astro';
-import IconButton from './primitives/IconButton.astro';
-import TronPanel from './primitives/TronPanel.astro';
-import { CRIPT_LINKS, LINUX_APT_COMMANDS } from '../data/cript';
-import type { LandingCopy } from '../i18n/landing';
-import type { CriptReleaseData } from '../lib/github-release';
+import Button from "./primitives/Button.astro";
+import IconButton from "./primitives/IconButton.astro";
+import TronPanel from "./primitives/TronPanel.astro";
+import { CRIPT_LINKS, LINUX_APT_COMMANDS } from "../data/cript";
+import type { LandingCopy } from "../i18n/landing";
+import type { CriptReleaseData } from "../lib/github-release";
 
 interface Props {
   copy: LandingCopy;
@@ -12,10 +12,13 @@ interface Props {
 }
 
 const { copy, release } = Astro.props;
-const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
+const aptFullCommand = LINUX_APT_COMMANDS.join(" && \\\n");
 ---
 
-<section id="descargas" class="relative border-b border-neon-purple/25 py-14 sm:py-24">
+<section
+  id="descargas"
+  class="relative border-b border-neon-purple/25 py-14 sm:py-24"
+>
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="mb-8 flex flex-col justify-between gap-4 sm:mb-12 sm:gap-6 md:flex-row md:items-end">
       <div class="max-w-2xl">
@@ -30,22 +33,45 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
         </p>
       </div>
 
-      <Button href={CRIPT_LINKS.releasesAll} target="_blank" variant="ghost" size="sm" class="self-start md:self-auto">
+      <Button
+        href={CRIPT_LINKS.releasesAll}
+        target="_blank"
+        variant="ghost"
+        size="sm"
+        class="self-start md:self-auto"
+      >
         {copy.downloads.historyBtn}
-        <svg slot="icon-right" viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-none stroke-current stroke-2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+        <svg
+          slot="icon-right"
+          viewBox="0 0 24 24"
+          class="h-4 w-4 shrink-0 fill-none stroke-current stroke-2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 17 17 7M9 7h8v8"
+          />
         </svg>
       </Button>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">
       <!-- Tarjeta de descarga directa para Windows -->
-      <TronPanel id="os-card-windows" accent="purple" class="flex min-w-0 flex-col justify-between p-5 sm:p-8">
+      <TronPanel
+        id="os-card-windows"
+        accent="purple"
+        class="flex min-w-0 flex-col justify-between p-5 sm:p-8"
+      >
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neon-purple/25 pb-4">
             <div class="flex items-center gap-3">
               <div class="flex h-11 w-11 items-center justify-center border border-neon-purple/50 bg-neon-purple/15 text-neon-lavender tron-chamfer-sm">
-                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 fill-current"
+                  aria-hidden="true"
+                >
                   <path d="M3 5.4 10.7 4.3v7.1H3V5.4Zm8.6-1.2L21 2.8v8.6h-9.4V4.2ZM3 12.6h7.7v7.1L3 18.6v-6Zm8.6 0H21v8.6l-9.4-1.4v-7.2Z" />
                 </svg>
               </div>
@@ -53,7 +79,9 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
                 <h3 class="font-display text-xl font-bold tracking-[0.06em] text-white uppercase">
                   Windows
                 </h3>
-                <p class="font-mono text-xs text-text-muted">{copy.downloads.windowsSub}</p>
+                <p class="font-mono text-xs text-text-muted">
+                  {copy.downloads.windowsSub}
+                </p>
               </div>
             </div>
 
@@ -66,52 +94,84 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
           </div>
 
           <ul class="mt-5 space-y-3 text-sm text-text-secondary">
-            {
-              copy.downloads.windowsPoints.map((point) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
-                  <span>{point}</span>
-                </li>
-              ))
-            }
+            {copy.downloads.windowsPoints.map((point) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-neon-purple" />
+                <span>{point}</span>
+              </li>
+            ))}
           </ul>
 
           <div class="mt-5 border border-neon-purple/25 bg-void/70 p-3 font-mono text-[11px] text-text-muted sm:p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="break-all text-white">{release.windowsExe.name}</span>
-              {
-                release.windowsExe.sigUrl && (
-                  <a href={release.windowsExe.sigUrl} class="shrink-0 text-neon-lavender underline-offset-4 hover:underline">
-                    {copy.downloads.sigLabel}
-                  </a>
-                )
-              }
+              <span class="break-all text-white">
+                {release.windowsExe.name}
+              </span>
+              {release.windowsExe.sigUrl && (
+                <a
+                  href={release.windowsExe.sigUrl}
+                  class="shrink-0 text-neon-lavender underline-offset-4 hover:underline"
+                >
+                  {copy.downloads.sigLabel}
+                </a>
+              )}
             </div>
             <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-              <span class="break-all text-text-secondary">{release.windowsMsi.name}</span>
-              {
-                release.windowsMsi.sigUrl && (
-                  <a href={release.windowsMsi.sigUrl} class="shrink-0 text-neon-lavender underline-offset-4 hover:underline">
-                    {copy.downloads.sigLabel}
-                  </a>
-                )
-              }
+              <span class="break-all text-text-secondary">
+                {release.windowsMsi.name}
+              </span>
+              {release.windowsMsi.sigUrl && (
+                <a
+                  href={release.windowsMsi.sigUrl}
+                  class="shrink-0 text-neon-lavender underline-offset-4 hover:underline"
+                >
+                  {copy.downloads.sigLabel}
+                </a>
+              )}
             </div>
           </div>
         </div>
 
         <div class="mt-8 space-y-3">
-          <Button href={release.windowsExe.url} download variant="primary" size="lg" fullWidth>
-            <svg slot="icon-left" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          <Button
+            href={release.windowsExe.url}
+            download
+            variant="primary"
+            size="lg"
+            fullWidth
+          >
+            <svg
+              slot="icon-left"
+              viewBox="0 0 24 24"
+              class="h-4 w-4 fill-none stroke-current stroke-2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+              />
             </svg>
             {copy.downloads.windowsPrimaryCta} ({release.windowsExe.sizeLabel})
           </Button>
           <div class="grid gap-3 sm:grid-cols-2">
-            <Button href={release.windowsMsi.url} download variant="secondary" size="sm" fullWidth>
-              {copy.downloads.windowsSecondaryCta} ({release.windowsMsi.sizeLabel})
+            <Button
+              href={release.windowsMsi.url}
+              download
+              variant="secondary"
+              size="sm"
+              fullWidth
+            >
+              {copy.downloads.windowsSecondaryCta} (
+              {release.windowsMsi.sizeLabel})
             </Button>
-            <Button href={CRIPT_LINKS.repo} target="_blank" variant="ghost" size="sm" fullWidth>
+            <Button
+              href={CRIPT_LINKS.repo}
+              target="_blank"
+              variant="ghost"
+              size="sm"
+              fullWidth
+            >
               {copy.downloads.windowsSourceCta}
             </Button>
           </div>
@@ -119,13 +179,25 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
       </TronPanel>
 
       <!-- Tarjeta de descarga e instalacion para Linux -->
-      <TronPanel id="os-card-linux" accent="cyan" class="flex min-w-0 flex-col justify-between p-5 sm:p-8">
+      <TronPanel
+        id="os-card-linux"
+        accent="cyan"
+        class="flex min-w-0 flex-col justify-between p-5 sm:p-8"
+      >
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neon-cyan/25 pb-4">
             <div class="flex items-center gap-3">
               <div class="flex size-11 items-center justify-center border border-neon-cyan/50 bg-neon-cyan/15 text-neon-cyan tron-chamfer-sm">
-                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 fill-none stroke-current stroke-2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 6h16M4 12h10M4 18h14"
+                  />
                   <circle cx="18" cy="12" r="2" class="fill-current" />
                 </svg>
               </div>
@@ -133,7 +205,9 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
                 <h3 class="font-display text-xl font-bold tracking-[0.06em] text-white uppercase">
                   Linux
                 </h3>
-                <p class="font-mono text-xs text-text-muted">{copy.downloads.linuxSub}</p>
+                <p class="font-mono text-xs text-text-muted">
+                  {copy.downloads.linuxSub}
+                </p>
               </div>
             </div>
 
@@ -160,7 +234,11 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
                 data-copy-fallback={copy.downloads.copyFallback}
                 class="shrink-0"
               >
-                <svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4 fill-none stroke-current stroke-2"
+                  aria-hidden="true"
+                >
                   <rect x="9" y="9" width="11" height="11" rx="1.5" />
                   <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" />
                 </svg>
@@ -173,7 +251,12 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
     <span class="text-white">{cmd}</span>
   </span>
 ))}</code></pre>
-            <p id="copy-apt-status" role="status" aria-live="polite" class="mt-1.5 min-h-4 font-mono text-[11px] text-neon-cyan" />
+            <p
+              id="copy-apt-status"
+              role="status"
+              aria-live="polite"
+              class="mt-1.5 min-h-4 font-mono text-[11px] text-neon-cyan"
+            />
           </div>
 
           <p class="mt-1 font-mono text-xs tracking-[0.12em] text-text-muted uppercase">
@@ -183,17 +266,42 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
 
         <div class="mt-4 space-y-2.5">
           <div class="grid gap-2.5 sm:grid-cols-2">
-            <Button href={release.linuxDeb.url} download variant="cyan" size="md" fullWidth>
+            <Button
+              href={release.linuxDeb.url}
+              download
+              variant="cyan"
+              size="md"
+              fullWidth
+            >
               {copy.downloads.linuxDebLabel} · {release.linuxDeb.sizeLabel}
             </Button>
-            <Button href={release.linuxRpm.url} download variant="secondary" size="md" fullWidth>
+            <Button
+              href={release.linuxRpm.url}
+              download
+              variant="secondary"
+              size="md"
+              fullWidth
+            >
               {copy.downloads.linuxRpmLabel} · {release.linuxRpm.sizeLabel}
             </Button>
           </div>
-          <Button href={release.linuxAppImage.url} download variant="secondary" size="md" fullWidth>
-            {copy.downloads.linuxAppImageLabel} · {release.linuxAppImage.sizeLabel}
+          <Button
+            href={release.linuxAppImage.url}
+            download
+            variant="secondary"
+            size="md"
+            fullWidth
+          >
+            {copy.downloads.linuxAppImageLabel} ·{" "}
+            {release.linuxAppImage.sizeLabel}
           </Button>
-          <Button href={CRIPT_LINKS.gpgKeyUrl} target="_blank" variant="ghost" size="sm" fullWidth>
+          <Button
+            href={CRIPT_LINKS.gpgKeyUrl}
+            target="_blank"
+            variant="ghost"
+            size="sm"
+            fullWidth
+          >
             {copy.downloads.gpgBtn}
           </Button>
         </div>
@@ -204,14 +312,26 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
     <div class="mt-6 border border-neon-cyan/35 bg-surface-elevated/75 p-4 sm:mt-8 sm:px-6 tron-chamfer-sm">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <p class="min-w-0 wrap-break-word font-mono text-xs leading-relaxed text-text-secondary">
-          <span class="font-semibold text-neon-cyan uppercase">[{copy.downloads.releaseBannerTag} {release.tag}]</span>{' '}
+          <span class="font-semibold text-neon-cyan uppercase">
+            [{copy.downloads.releaseBannerTag} {release.tag}]
+          </span>{" "}
           {copy.downloads.releaseBannerBody}
         </p>
         <div class="flex flex-wrap gap-2 shrink-0">
-          <Button href={release.releaseUrl} target="_blank" variant="cyan" size="sm">
+          <Button
+            href={release.releaseUrl}
+            target="_blank"
+            variant="cyan"
+            size="sm"
+          >
             {copy.downloads.releaseNotesBtn}
           </Button>
-          <Button href={release.updaterJsonUrl} target="_blank" variant="ghost" size="sm">
+          <Button
+            href={release.updaterJsonUrl}
+            target="_blank"
+            variant="ghost"
+            size="sm"
+          >
             latest.json
           </Button>
         </div>
@@ -224,32 +344,33 @@ const aptFullCommand = LINUX_APT_COMMANDS.join(' && \\\n');
   /* Resalta la tarjeta correspondiente al sistema operativo del visitante */
   function highlightCurrentPlatform(): void {
     const ua = navigator.userAgent.toLowerCase();
-    const isWindows = ua.includes('windows');
-    const isLinux = ua.includes('linux') && !ua.includes('android');
-    const targetOs = isWindows ? 'windows' : isLinux ? 'linux' : null;
+    const isWindows = ua.includes("windows");
+    const isLinux = ua.includes("linux") && !ua.includes("android");
+    const targetOs = isWindows ? "windows" : isLinux ? "linux" : null;
 
     if (!targetOs) return;
     const badge = document.querySelector(`[data-os-badge="${targetOs}"]`);
-    badge?.classList.remove('hidden');
+    badge?.classList.remove("hidden");
   }
 
   /* Copia los comandos APT al portapapeles y muestra confirmacion */
   function setupCopyButton(): void {
-    const copyBtn = document.getElementById('copy-apt-btn');
-    const statusEl = document.getElementById('copy-apt-status');
+    const copyBtn = document.getElementById("copy-apt-btn");
+    const statusEl = document.getElementById("copy-apt-status");
     if (!copyBtn || !statusEl) return;
 
-    copyBtn.addEventListener('click', async () => {
-      const text = copyBtn.getAttribute('data-copy-text');
-      const successMsg = copyBtn.getAttribute('data-copy-success') ?? 'Copied.';
-      const fallbackMsg = copyBtn.getAttribute('data-copy-fallback') ?? 'Copy manually.';
+    copyBtn.addEventListener("click", async () => {
+      const text = copyBtn.getAttribute("data-copy-text");
+      const successMsg = copyBtn.getAttribute("data-copy-success") ?? "Copied.";
+      const fallbackMsg =
+        copyBtn.getAttribute("data-copy-fallback") ?? "Copy manually.";
       if (!text) return;
 
       try {
         await navigator.clipboard.writeText(text);
         statusEl.textContent = successMsg;
         window.setTimeout(() => {
-          statusEl.textContent = '';
+          statusEl.textContent = "";
         }, 3000);
       } catch {
         statusEl.textContent = fallbackMsg;

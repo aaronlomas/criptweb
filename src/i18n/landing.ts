@@ -146,9 +146,9 @@ const COPY_ES: LandingCopy = {
     downloadBtn: 'Descargar',
   },
   hero: {
-    badge: 'Seguridad mediante aislamiento · GPL-3.0',
+    badge: 'Seguridad mediante aislamiento',
     headlineLine1: 'Tus claves en la',
-    headlineLine2: 'bóveda local.',
+    headlineLine2: 'bóveda.',
     subheadPrefix: 'es un gestor de credenciales de escritorio para',
     subheadStrong: 'Windows y Linux',
     subheadSuffix:

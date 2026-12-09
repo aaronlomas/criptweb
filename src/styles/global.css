@@ -144,6 +144,102 @@
   text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
 }
 
+/* Animacion tipo encendido de TV CRT antigua con franjas de escaneo */
+@keyframes tron-blinds-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.08, 0.015);
+    filter: brightness(2.6);
+    -webkit-mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 7px
+    );
+    mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 7px
+    );
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1, 0.028);
+    filter: brightness(2.2);
+    -webkit-mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 7px
+    );
+    mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 7px
+    );
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1, 0.72);
+    filter: brightness(1.45);
+    -webkit-mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 4px,
+      transparent 4px,
+      transparent 7px
+    );
+    mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 4px,
+      transparent 4px,
+      transparent 7px
+    );
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1, 1.015);
+    filter: brightness(1.18);
+    -webkit-mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 6px,
+      transparent 6px,
+      transparent 7px
+    );
+    mask-image: repeating-linear-gradient(
+      to bottom,
+      #000 0,
+      #000 6px,
+      transparent 6px,
+      transparent 7px
+    );
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+    filter: brightness(1);
+    -webkit-mask-image: linear-gradient(#000, #000);
+    mask-image: linear-gradient(#000, #000);
+  }
+}
+
+.tron-blinds-pending {
+  opacity: 0;
+}
+
+.tron-blinds-reveal {
+  transform-origin: center center;
+  animation: tron-blinds-reveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Tipografia y bloques para documentos Markdown internos */
 .tron-prose {
   color: var(--color-text-secondary);
@@ -281,8 +377,15 @@
 
   .animate-pulse-grid,
   .animate-scanline,
-  .animate-orbit-slow {
+  .animate-orbit-slow,
+  .tron-blinds-reveal {
     animation: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .tron-blinds-pending {
+    opacity: 1 !important;
   }
 }
 

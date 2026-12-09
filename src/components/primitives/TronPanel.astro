@@ -2,6 +2,7 @@
 interface Props {
   accent?: "purple" | "cyan" | "magenta";
   chamfered?: boolean;
+  reveal?: boolean;
   class?: string;
   id?: string;
 }
@@ -9,13 +10,14 @@ interface Props {
 const {
   accent = "purple",
   chamfered = true,
+  reveal = true,
   class: className = "",
   id,
 } = Astro.props;
 
 const accentBorder: Record<NonNullable<Props["accent"]>, string> = {
   purple:
-    "border-neon-purple/40 hover:border-neon-lavender/75 shadow-[0_0_30px_rgba(168,85,247,0.12)]",
+    "border-neon-purple/40 hover:border-neon-purple/70 shadow-[0_0_30px_rgba(168,85,247,0.12)]",
   cyan: "border-neon-cyan/40 hover:border-neon-cyan/80 shadow-[0_0_30px_rgba(34,211,238,0.1)]",
   magenta:
     "border-neon-magenta/40 hover:border-neon-magenta/80 shadow-[0_0_30px_rgba(232,121,249,0.12)]",
@@ -30,8 +32,9 @@ const cornerColor: Record<NonNullable<Props["accent"]>, string> = {
 
 <div
   id={id}
+  data-tron-panel={reveal ? "" : undefined}
   class:list={[
-    "relative border bg-surface/85 backdrop-blur-md transition-colors duration-300",
+    "relative border-2 bg-surface/85 backdrop-blur-md transition-colors duration-300",
     accentBorder[accent],
     chamfered ? "tron-chamfer" : "rounded-sm",
     className,
@@ -53,3 +56,58 @@ const cornerColor: Record<NonNullable<Props["accent"]>, string> = {
   />
   <slot />
 </div>
+
+<script>
+  /* Activa el efecto de desvanecimiento en franjas al entrar en pantalla */
+  function setupTronPanelReveal(): void {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-tron-panel]"));
+    if (panels.length === 0) return;
+
+    const revealPanel = (panel: HTMLElement, delayMs = 0) => {
+      if (panel.dataset.tronRevealed === "true") return;
+      panel.dataset.tronRevealed = "true";
+      panel.style.animationDelay = `${delayMs}ms`;
+      panel.classList.remove("tron-blinds-pending");
+      panel.classList.add("tron-blinds-reveal");
+      panel.addEventListener(
+        "animationend",
+        () => {
+          panel.classList.remove("tron-blinds-reveal");
+          panel.style.animationDelay = "";
+        },
+        { once: true }
+      );
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let batchIndex = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const target = entry.target as HTMLElement;
+          revealPanel(target, Math.min(batchIndex * 80, 320));
+          observer.unobserve(target);
+          batchIndex++;
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    let initialDelay = 120;
+    panels.forEach((panel) => {
+      const rect = panel.getBoundingClientRect();
+      if (rect.top < vh * 0.95 && rect.bottom > 0) {
+        revealPanel(panel, initialDelay);
+        initialDelay = Math.min(initialDelay + 90, 360);
+      } else {
+        panel.classList.add("tron-blinds-pending");
+        observer.observe(panel);
+      }
+    });
+  }
+
+  setupTronPanelReveal();
+</script>
